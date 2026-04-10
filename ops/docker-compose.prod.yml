@@ -1,0 +1,26 @@
+name: Dashonal
+
+services:
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+  frontend:
+    image: ../frontend
+    restart: always
+    depends_on:
+      - db
+  backend:
+    image: ../backend
+    restart: always
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
